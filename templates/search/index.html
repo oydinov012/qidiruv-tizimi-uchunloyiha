@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="layout">
+  <div class="main-col">
+    <form method="get" action="{% url 'search:index' %}" class="search-form" id="search-form">
+      <h1>Hujjatlardan ma'no bo'yicha qidiruv</h1>
+      <div class="search-row">
+        <input type="search" name="q" value="{{ query }}" maxlength="500" autofocus
+               placeholder="Masalan: ish haqi qanday hisoblanadi" aria-label="Qidiruv so'rovi">
+        <button type="submit">Qidirish</button>
+      </div>
+
+      {% if ready_documents|length > 1 %}
+        <details class="filters" {% if selected_ids %}open{% endif %}>
+          <summary>Faqat tanlangan hujjatlarda qidirish{% if selected_ids %} ({{ selected_ids|length }}){% endif %}</summary>
+          {% for d in ready_documents %}
+            <label class="check"><input type="checkbox" name="doc" value="{{ d.pk }}" {% if d.pk in selected_ids %}checked{% endif %}> {{ d.title }}</label>
+          {% endfor %}
+        </details>
+      {% endif %}
+
+      {% if reranker_available %}
+        <label class="check small">
+          {# Belgilanmagan checkbox yuborilmaydi; shunda yashirin "0" qoladi. Belgilansa oxirgi qiymat "1" bo'ladi. #}
+          <input type="hidden" name="rerank" value="0">
+          <input type="checkbox" name="rerank" value="1" {% if use_reranker %}checked{% endif %}>
+          Aniq saralash (reranker)
+        </label>
+      {% endif %}
+    </form>
+
+    {% if error %}<p class="msg msg-error">{{ error }}</p>{% endif %}
+
+    {% if response %}
+      <p class="summary">
+        {% if response.results %}{{ response.results|length }} ta natija{% else %}Hech narsa topilmadi{% endif %}
+        · {{ response.elapsed_ms }} ms
+        · foiz: {% if response.used_reranker %}reranker{% else %}kosinus o'xshashlik{% endif %}
+      </p>
+      <ol class="results">
+        {% for r in response.results %}
+          <li class="result">
+            <div class="result-head">
+              <span class="percent" style="--p: {{ r.percent|floatformat:0 }}">{{ r.percent|floatformat:1 }}%</span>
+              <a class="result-file" href="{% url 'documents:pdf' r.document_id %}#page={{ r.page }}" target="_blank"
+                 title="PDF'ni shu sahifada ochish">{{ r.document_title }}</a>
+              <span class="page">{{ r.page }}-sahifa</span>
+              <span class="badge badge-{{ r.match_type }}" title="Natija qaysi usul bilan topilgan">{{ r.match_label }}</span>
+            </div>
+            <p class="snippet">{{ r.snippet.short }}</p>
+            {% if r.snippet.truncated %}
+              <details class="full"><summary>To'liq parcha</summary><p>{{ r.snippet.full }}</p></details>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  </div>
+
+  <aside class="side-col">
+    {% include "documents/_panel.html" %}
+  </aside>
+</div>
+{% endblock %}

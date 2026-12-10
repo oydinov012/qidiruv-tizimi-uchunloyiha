@@ -1,0 +1,35 @@
+{# Hujjatlar paneli: yuklash formasi + fayllar ro'yxati. Asosiy sahifada ham, /hujjatlar/ da ham ishlatiladi. #}
+<section class="card">
+  <h2>Hujjatlar</h2>
+  <form method="post" action="{% url 'documents:upload' %}" enctype="multipart/form-data" class="upload-form" id="upload-form">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {{ upload_form.files }}
+    <button type="submit">Yuklash</button>
+  </form>
+  <p class="hint">Faqat PDF (matnli). Bir vaqtda bir nechta fayl tanlash mumkin.</p>
+
+  {% if documents %}
+    <ul class="doc-list">
+      {% for d in documents %}
+        <li class="doc" data-doc-id="{{ d.pk }}" data-pending="{{ d.is_pending|yesno:'1,0' }}">
+          <div class="doc-main">
+            <a href="{% url 'documents:pdf' d.pk %}" target="_blank" class="doc-title" title="{{ d.title }}">{{ d.title }}</a>
+            <span class="status status-{{ d.status }}" data-status>{{ d.status_text }}</span>
+          </div>
+          <div class="doc-meta">
+            <span data-meta>{% if d.page_count %}{{ d.page_count }} sahifa{% endif %}{% if d.chunk_count %} · {{ d.chunk_count }} bo'lak{% endif %}</span>
+            <form method="post" action="{% url 'documents:delete' d.pk %}"
+                  onsubmit="return confirm('«{{ d.title|escapejs }}» o\'chirilsinmi?');">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button type="submit" class="link-danger">o'chirish</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">Hali hujjat yuklanmagan.</p>
+  {% endif %}
+</section>

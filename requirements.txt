@@ -1,0 +1,14 @@
+# Veb-freymvork
+Django>=5.2,<5.3          # 5.2 — LTS (uzoq qo'llab-quvvatlanadigan) versiya
+whitenoise>=6.7,<7         # statik fayllarni (CSS/JS) gunicorn orqali berish
+gunicorn>=22                # production uchun WSGI server (Docker ichida)
+
+# PDF va hisob-kitob
+PyMuPDF>=1.24               # PDF'dan matn olish (import pymupdf)
+numpy>=1.26                 # vektorlar matritsasi va kosinus o'xshashlik
+
+# Neyron modellar (ochiq manbali, API kalit kerak emas)
+# Docker'da torch CPU versiyasi alohida o'rnatiladi (Dockerfile'ga qarang).
+torch>=2.2
+transformers>=4.41          # reranker (cross-encoder) uchun
+sentence-transformers>=3.0  # embedding modeli (bge-m3 / e5) uchun

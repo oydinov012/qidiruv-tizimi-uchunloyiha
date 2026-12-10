@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+# Ish vaqtida yaratiladigan ma'lumotlar: baza, yuklangan PDF'lar, vektorlar
+data/
+staticfiles/
+# Modellar keshi (Docker'siz ishlatilganda)
+.hf_cache/

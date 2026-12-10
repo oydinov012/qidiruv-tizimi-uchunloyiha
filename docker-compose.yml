@@ -1,0 +1,25 @@
+# Ishga tushirish:  docker compose up -d   ->  http://localhost:8000
+# Loglar (modellar yuklanishini kuzatish):  docker compose logs -f
+services:
+  web:
+    build: .
+    image: hujjat-qidiruv
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      # Qiymatlarni .env fayli orqali o'zgartirish mumkin (.env.example'ga qarang).
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-v2-m3}
+      USE_RERANKER: ${USE_RERANKER:-1}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-in-env-file}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-*}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+    volumes:
+      - data:/app/data      # baza, yuklangan PDF'lar, vektorlar
+      - models:/models      # yuklab olingan modellar (bir marta)
+    restart: unless-stopped
+
+volumes:
+  data:
+  models:

@@ -1,0 +1,30 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Hujjatlardan ma'no bo'yicha qidiruv{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">📄 Hujjatlardan qidiruv</a>
+    <nav><a href="/">Qidiruv</a> · <a href="{% url 'documents:list' %}">Hujjatlar</a></nav>
+  </header>
+
+  {# Modellar birinchi marta yuklanayotganda ko'rinadigan ogohlantirish (JS boshqaradi) #}
+  <div id="model-banner" class="banner" hidden></div>
+
+  <main class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for m in messages %}<li class="msg msg-{{ m.tags }}">{{ m }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>window.STATUS_URL = "{% url 'documents:status' %}";</script>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

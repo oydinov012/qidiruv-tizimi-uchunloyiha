@@ -1,0 +1,74 @@
+/* Oddiy, toza dizayn: asosiy e'tibor qidiruv natijalariga. */
+:root {
+  --bg: #f6f7f9; --card: #fff; --text: #1f2933; --muted: #6b7785; --border: #e2e6ea;
+  --accent: #2563eb; --ok: #15803d; --warn: #b45309; --err: #b91c1c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       background: var(--bg); color: var(--text); line-height: 1.5; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center;
+          padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--border); }
+.brand { font-weight: 600; color: var(--text); }
+.banner { background: #fff7e6; border-bottom: 1px solid #f5d9a8; color: var(--warn);
+          padding: 8px 24px; font-size: 14px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr); gap: 24px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.card h2 { margin: 0 0 12px; font-size: 18px; }
+
+/* Qidiruv */
+.search-form { text-align: center; margin: 24px 0 16px; }
+.search-form h1 { font-size: 24px; margin: 0 0 16px; }
+.search-row { display: flex; gap: 8px; max-width: 680px; margin: 0 auto; }
+.search-row input { flex: 1; font-size: 17px; padding: 12px 14px; border: 1px solid var(--border);
+                    border-radius: 8px; }
+.search-row input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+button { cursor: pointer; border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+         padding: 10px 16px; font-size: 15px; }
+button:disabled { opacity: .6; cursor: wait; }
+.filters { max-width: 680px; margin: 12px auto 0; text-align: left; font-size: 14px; }
+.filters summary { cursor: pointer; color: var(--muted); }
+.check { display: block; margin: 4px 0; }
+.check.small { display: inline-block; font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+/* Natijalar */
+.summary { color: var(--muted); font-size: 14px; }
+.results { list-style: none; padding: 0; margin: 0; }
+.result { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+          padding: 14px 16px; margin-bottom: 12px; }
+.result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
+.percent { font-weight: 700; min-width: 64px; padding: 2px 8px; border-radius: 6px; text-align: center;
+           /* Foiz qancha yuqori bo'lsa, rang shuncha yashil */
+           background: hsl(calc(var(--p) * 1.2), 70%, 92%); color: hsl(calc(var(--p) * 1.2), 60%, 28%); }
+.result-file { font-weight: 600; word-break: break-all; }
+.page { color: var(--muted); font-size: 14px; }
+.badge { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.badge-both { border-color: #a7f3d0; color: var(--ok); }
+.snippet { margin: 0; }
+mark { background: #fde68a; padding: 0 1px; border-radius: 2px; }
+.full summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+/* Hujjatlar paneli */
+.upload-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.upload-form input[type=file] { flex: 1; min-width: 0; font-size: 13px; }
+.hint, .empty { color: var(--muted); font-size: 13px; }
+.doc-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.doc { padding: 10px 0; border-top: 1px solid var(--border); }
+.doc-main { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.doc-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.doc-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.status { font-size: 12px; white-space: nowrap; padding: 1px 8px; border-radius: 999px; background: #eef1f4; }
+.status-ready { background: #dcfce7; color: var(--ok); }
+.status-processing, .status-queued { background: #fef3c7; color: var(--warn); }
+.status-error { background: #fee2e2; color: var(--err); white-space: normal; }
+.link-danger { background: none; color: var(--err); padding: 0; font-size: 12px; }
+
+.messages { list-style: none; padding: 0; margin: 0 0 16px; }
+.msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; background: #e0ecff; }
+.msg-success { background: #dcfce7; } .msg-error { background: #fee2e2; color: var(--err); }
